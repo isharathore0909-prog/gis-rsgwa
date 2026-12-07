@@ -7,8 +7,8 @@
 
 // Backend API Configuration
 export const BACKEND_API = {
-    BASE_URL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/',
-    API_KEY: 'e32ebc1d-fe04-4bd7-9003-df5274c990e2',
+    BASE_URL: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/',
+    API_KEY: import.meta.env.VITE_INTERNAL_API_KEY || import.meta.env.VITE_EXTERNAL_API_KEY || 'e32ebc1d-fe04-4bd7-9003-df5274c990e2',
     ENDPOINTS: {
         // Location endpoints
         STATES: 'location/states/',
@@ -83,7 +83,7 @@ export const GEOSERVER_CONFIG = {
 
 // API Request Configuration
 export const API_CONFIG = {
-    TIMEOUT: 20000,
+    TIMEOUT: 30000,
     RETRY_ATTEMPTS: 2,
     RETRY_DELAY: 1000,
     MAX_RETRY_DELAY: 15000, // 15 seconds max backoff

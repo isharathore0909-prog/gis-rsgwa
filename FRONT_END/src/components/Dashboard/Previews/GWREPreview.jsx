@@ -59,11 +59,13 @@ const GWREPreview = ({ pieData }) => {
                         },
                         series: [{
                             name: 'Blocks',
-                            data: pieData.map(d => ({
-                                name: d.name || 'Uncategorized',
-                                y: Number(d.value) || 0,
-                                color: d.color || '#e2e8f0'
-                            }))
+                            data: pieData
+                                .map(d => ({
+                                    name: d.name || 'Uncategorized',
+                                    y: Number(d.value) || 0,
+                                    color: d.color || '#e2e8f0'
+                                }))
+                                .filter(d => !(d.name === 'Unknown' && d.y === 0))
                         }]
                     }}
                 />

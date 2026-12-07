@@ -2,10 +2,20 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import api from '../../api';
 import { toTitleCase } from '../../utils/namingUtils';
 import { extractApiResults } from '../../utils/apiUtils';
+import { DISTRICTS } from '../../constants/uiOptions';
+
+// Fallback districts list in case backend API is slow or offline
+const FALLBACK_DISTRICTS = (DISTRICTS || []).map((name, idx) => ({
+    id: idx + 1,
+    name: name,
+    district_name: name,
+    code: String(idx)
+}));
 
 // Global cache to persist across component mounts
 const locationCache = {
     districts: null,
+    isBackendLoaded: false,
     blocks: {}, // keyed by districtId or districtName
     gps: {},    // keyed by blockId or blockName
     villages: {} // keyed by gpId or blockId
@@ -15,7 +25,7 @@ const locationCache = {
  * Custom hook to manage location data fetching and hierarchy with global caching.
  */
 export const useLocations = (currentFilters) => {
-    const [apiDistricts, setApiDistricts] = useState(locationCache.districts || []);
+    const [apiDistricts, setApiDistricts] = useState(locationCache.districts || FALLBACK_DISTRICTS);
     const [apiBlocks, setApiBlocks] = useState([]);
     const [apiGPs, setApiGPs] = useState([]);
     const [apiVillages, setApiVillages] = useState([]);
@@ -34,8 +44,8 @@ export const useLocations = (currentFilters) => {
     useEffect(() => {
         let active = true;
         const fetchDistricts = async () => {
-            // Check cache first
-            if (locationCache.districts) {
+            // Check cache first (if successfully fetched from backend)
+            if (locationCache.districts && locationCache.isBackendLoaded) {
                 if (apiDistricts.length === 0) setApiDistricts(locationCache.districts);
                 return;
             }
@@ -52,16 +62,22 @@ export const useLocations = (currentFilters) => {
                 const districts = extractApiResults(res);
                 if (districts.length > 0) {
                     locationCache.districts = districts;
+                    locationCache.isBackendLoaded = true;
                     setApiDistricts(districts);
                 } else {
                     throw new Error("Empty district results");
                 }
             } catch (error) {
-                console.error("❌ useLocations: Error fetching districts:", error);
-                if (active && !locationCache.districts) {
+                console.warn("⚠️ useLocations: Could not fetch districts from backend, using fallback list:", error?.message || error);
+                if (!locationCache.districts || locationCache.districts.length === 0) {
+                    locationCache.districts = FALLBACK_DISTRICTS;
+                    if (active) setApiDistricts(FALLBACK_DISTRICTS);
+                }
+                // Cap retries at 2 attempts with exponential delay instead of infinite retry loop
+                if (active && retryCount < 2) {
                     setTimeout(() => {
                         if (active) setRetryCount(c => c + 1);
-                    }, 5000 + (Math.random() * 2000));
+                    }, 5000 * (retryCount + 1));
                 }
             } finally {
                 if (active) setGlobalLoading(false);

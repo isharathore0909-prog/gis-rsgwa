@@ -115,8 +115,7 @@ export const useGWREAnalysis = ({
             'Safe',
             'Semi Critical',
             'Critical',
-            'Saline',
-            'Unknown'
+            'Saline'
         ];
 
         const colors = {

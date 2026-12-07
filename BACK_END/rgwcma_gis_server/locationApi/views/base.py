@@ -122,6 +122,10 @@ class BaseLocationViewSet(viewsets.ModelViewSet):
     
     def get_queryset(self) -> QuerySet:
         queryset = super().get_queryset()
+        # Defer large binary geometry fields by default for location hierarchy listings
+        # to prevent slow network transfer and timeout issues.
+        if hasattr(queryset.model, 'geometry'):
+            queryset = queryset.defer('geometry')
         name = self.request.query_params.get('name')
         if name:
             queryset = queryset.filter(name__iexact=name)
