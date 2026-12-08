@@ -11,7 +11,7 @@ const Header = () => {
     // Translations
     const translations = {
         en: {
-            department_name: 'Rajasthan Groundwater (Conservation & Management) Authority',
+            department_name: 'Rajasthan Groundwater (Conservation & Management)',
             govt_rajasthan: 'Government of Rajasthan'
         },
         hi: {
@@ -68,9 +68,9 @@ const Header = () => {
                             <h1 className="department-name">
                                 {t('department_name')}
                             </h1>
-                            <p className="govt-name">
+                            {/* <p className="govt-name">
                                 {t('govt_rajasthan')}
-                            </p>
+                            </p> */}
                         </div>
                     </div>
 
@@ -81,9 +81,9 @@ const Header = () => {
                     </nav>
 
                     {/* Right Side Emblem */}
-                    <div className="emblem-wrapper">
+                    {/* <div className="emblem-wrapper">
                         <img src="/logos/india-emblem.png" alt="Emblem of India" className="emblem-img" />
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </div>

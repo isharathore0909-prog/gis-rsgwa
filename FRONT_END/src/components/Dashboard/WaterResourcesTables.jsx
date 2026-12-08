@@ -164,24 +164,24 @@ const WaterResourcesTables = ({
         <div className="water-resources-grid">
             <div className="grid-row">
                 <TableCard
-                    title="Dams"
-                    data={dams}
-                    columns={damColumns}
-                    loading={loading.dams}
-                />
-                <TableCard
                     title="Waterbodies"
                     data={waterbodies}
                     columns={waterbodyColumns}
                     loading={loading.waterbodies}
                 />
-            </div>
-            <div className="grid-row">
                 <TableCard
                     title="Canals"
                     data={canals}
                     columns={canalColumns}
                     loading={loading.canals}
+                />
+            </div>
+            {/* <div className="grid-row">
+                <TableCard
+                    title="Dams"
+                    data={dams}
+                    columns={damColumns}
+                    loading={loading.dams}
                 />
                 <TableCard
                     title="Micro Structures"
@@ -189,7 +189,7 @@ const WaterResourcesTables = ({
                     columns={microColumns}
                     loading={loading.micro}
                 />
-            </div>
+            </div> */}
             <div className="grid-row full-width">
                 <TableCard
                     title="Recharge Structures"

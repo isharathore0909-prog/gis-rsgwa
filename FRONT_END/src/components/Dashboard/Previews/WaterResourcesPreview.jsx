@@ -2,7 +2,7 @@ import React from 'react';
 
 const WaterResourcesPreview = ({ data, analysisResults }) => {
     const stats = [
-        { label: 'Dams', value: data.allDams?.length || 0, color: '#3b82f6' },
+        // { label: 'Dams', value: data.allDams?.length || 0, color: '#3b82f6' },
         { label: 'Canals', value: data.canalData?.total_count || data.canalData?.features?.length || data.canalData?.length || 0, color: '#0ea5e9' },
         { label: 'Waterbodies', value: data.water_resources?.total_count || data.water_resources?.features?.length || data.water_resources?.length || 0, color: '#2563eb' },
         { label: 'Recharge', value: analysisResults?.rechargeStats?.total_count || 0, color: '#1d4ed8' }
